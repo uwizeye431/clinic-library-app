@@ -1,0 +1,34 @@
+.books-page {
+  width: min(940px, 100%);
+  margin: 32px auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.books-page h1 {
+  margin: 0 0 18px;
+  color: #202b40;
+  font-size: 1.65rem;
+}
+
+.books-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-card {
+  display: grid;
+  gap: 3px;
+  padding: 10px;
+  border: 2px solid #3867ed;
+  color: #202b40;
+}
+
+.books-total {
+  margin-top: 20px;
+  color: #202b40;
+  font-weight: 600;
+}

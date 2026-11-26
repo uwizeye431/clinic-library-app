@@ -1,0 +1,511 @@
+{
+  "info": {
+    "name": "Kigali Clinic Quiz 2",
+    "_postman_id": "clinic-quiz2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "A1 - Add specialization to doctor",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/1f95d275-26bf-49f1-8e27-11df7cd9f1fb/specializations/dc513dce-2188-4f7e-b5a4-886e0da24e29",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "1f95d275-26bf-49f1-8e27-11df7cd9f1fb", "specializations", "dc513dce-2188-4f7e-b5a4-886e0da24e29"]
+        }
+      }
+    },
+    {
+      "name": "A1 - Add specialization 404 doctor not found",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/00000000-0000-0000-0000-000000000000/specializations/dc513dce-2188-4f7e-b5a4-886e0da24e29",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "00000000-0000-0000-0000-000000000000", "specializations", "dc513dce-2188-4f7e-b5a4-886e0da24e29"]
+        }
+      }
+    },
+    {
+      "name": "A1 - Add specialization 409 already has it",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/1f95d275-26bf-49f1-8e27-11df7cd9f1fb/specializations/ed077369-0a55-4dd1-ac6b-9d06e87d0ff3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "1f95d275-26bf-49f1-8e27-11df7cd9f1fb", "specializations", "ed077369-0a55-4dd1-ac6b-9d06e87d0ff3"]
+        }
+      }
+    },
+    {
+      "name": "A2 - Remove specialization from doctor",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/f17246c9-c98e-45e5-a473-647fa7571d2a/specializations/e91509bb-cc56-4729-84d2-003211182520",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "f17246c9-c98e-45e5-a473-647fa7571d2a", "specializations", "e91509bb-cc56-4729-84d2-003211182520"]
+        }
+      }
+    },
+    {
+      "name": "A2 - Remove specialization 409 doctor does not have it",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/acec0413-867f-4827-a16a-6529cd38cc5a/specializations/ed077369-0a55-4dd1-ac6b-9d06e87d0ff3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "acec0413-867f-4827-a16a-6529cd38cc5a", "specializations", "ed077369-0a55-4dd1-ac6b-9d06e87d0ff3"]
+        }
+      }
+    },
+    {
+      "name": "A3 - Get free offices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/offices/free",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "offices", "free"]
+        }
+      }
+    },
+    {
+      "name": "A4 - Move doctor to office 104",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/acec0413-867f-4827-a16a-6529cd38cc5a/office?officeNumber=104",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "acec0413-867f-4827-a16a-6529cd38cc5a", "office"],
+          "query": [{ "key": "officeNumber", "value": "104" }]
+        }
+      }
+    },
+    {
+      "name": "A4 - Move doctor 409 office taken",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/acec0413-867f-4827-a16a-6529cd38cc5a/office?officeNumber=101",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "acec0413-867f-4827-a16a-6529cd38cc5a", "office"],
+          "query": [{ "key": "officeNumber", "value": "101" }]
+        }
+      }
+    },
+    {
+      "name": "A4 - Move doctor 404 doctor not found",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/00000000-0000-0000-0000-000000000000/office?officeNumber=104",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "00000000-0000-0000-0000-000000000000", "office"],
+          "query": [{ "key": "officeNumber", "value": "104" }]
+        }
+      }
+    },
+    {
+      "name": "B1 - Save appointment success",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointmentDate\": \"2026-12-01\",\n  \"reason\": \"Routine checkup\",\n  \"patient\": { \"id\": \"b3b37e76-1d02-441b-86e2-f267c5459592\" },\n  \"doctor\": { \"id\": \"1f95d275-26bf-49f1-8e27-11df7cd9f1fb\" }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/appointments/save",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "appointments", "save"]
+        }
+      }
+    },
+    {
+      "name": "B1 - Save appointment 400 date in the past",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointmentDate\": \"2023-01-01\",\n  \"reason\": \"Old date\",\n  \"patient\": { \"id\": \"b3b37e76-1d02-441b-86e2-f267c5459592\" },\n  \"doctor\": { \"id\": \"1f95d275-26bf-49f1-8e27-11df7cd9f1fb\" }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/appointments/save",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "appointments", "save"]
+        }
+      }
+    },
+    {
+      "name": "B2 - Update appointment status to CONFIRMED",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/appointments/f8ef428d-5a5a-46c6-b5ae-5212b42c5b11/status?status=CONFIRMED",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "appointments", "f8ef428d-5a5a-46c6-b5ae-5212b42c5b11", "status"],
+          "query": [{ "key": "status", "value": "CONFIRMED" }]
+        }
+      }
+    },
+    {
+      "name": "B2 - Update status 400 invalid transition",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/appointments/99fa9d76-acd2-42e8-b0be-574eb53a4993/status?status=SCHEDULED",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "appointments", "99fa9d76-acd2-42e8-b0be-574eb53a4993", "status"],
+          "query": [{ "key": "status", "value": "SCHEDULED" }]
+        }
+      }
+    },
+    {
+      "name": "B2 - Update status 404 not found",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/appointments/00000000-0000-0000-0000-000000000000/status?status=CONFIRMED",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "appointments", "00000000-0000-0000-0000-000000000000", "status"],
+          "query": [{ "key": "status", "value": "CONFIRMED" }]
+        }
+      }
+    },
+    {
+      "name": "B3 - Reschedule appointment success",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/appointments/292a7599-bc4b-4bc0-b6ad-ea03aaa9ece7/reschedule?newDate=2026-12-15",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "appointments", "292a7599-bc4b-4bc0-b6ad-ea03aaa9ece7", "reschedule"],
+          "query": [{ "key": "newDate", "value": "2026-12-15" }]
+        }
+      }
+    },
+    {
+      "name": "B3 - Reschedule 400 COMPLETED cannot reschedule",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/appointments/99fa9d76-acd2-42e8-b0be-574eb53a4993/reschedule?newDate=2026-12-20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "appointments", "99fa9d76-acd2-42e8-b0be-574eb53a4993", "reschedule"],
+          "query": [{ "key": "newDate", "value": "2026-12-20" }]
+        }
+      }
+    },
+    {
+      "name": "B3 - Reschedule 400 date in the past",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/appointments/292a7599-bc4b-4bc0-b6ad-ea03aaa9ece7/reschedule?newDate=2023-01-01",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "appointments", "292a7599-bc4b-4bc0-b6ad-ea03aaa9ece7", "reschedule"],
+          "query": [{ "key": "newDate", "value": "2023-01-01" }]
+        }
+      }
+    },
+    {
+      "name": "C1 - Write prescription success",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineName\": \"Amoxicillin\",\n  \"dosage\": \"1 tablet, 3 times a day\",\n  \"durationDays\": 7\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/prescriptions/save?appointmentId=99fa9d76-acd2-42e8-b0be-574eb53a4993",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "prescriptions", "save"],
+          "query": [{ "key": "appointmentId", "value": "99fa9d76-acd2-42e8-b0be-574eb53a4993" }]
+        }
+      }
+    },
+    {
+      "name": "C1 - Write prescription 400 not COMPLETED",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineName\": \"Paracetamol\",\n  \"dosage\": \"2 tablets, twice a day\",\n  \"durationDays\": 5\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/prescriptions/save?appointmentId=f8ef428d-5a5a-46c6-b5ae-5212b42c5b11",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "prescriptions", "save"],
+          "query": [{ "key": "appointmentId", "value": "f8ef428d-5a5a-46c6-b5ae-5212b42c5b11" }]
+        }
+      }
+    },
+    {
+      "name": "C1 - Write prescription 404 appointment not found",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineName\": \"Ibuprofen\",\n  \"dosage\": \"1 tablet, twice a day\",\n  \"durationDays\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/prescriptions/save?appointmentId=00000000-0000-0000-0000-000000000000",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "prescriptions", "save"],
+          "query": [{ "key": "appointmentId", "value": "00000000-0000-0000-0000-000000000000" }]
+        }
+      }
+    },
+    {
+      "name": "C2 - Get prescriptions by appointment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/prescriptions/appointment/99fa9d76-acd2-42e8-b0be-574eb53a4993",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "prescriptions", "appointment", "99fa9d76-acd2-42e8-b0be-574eb53a4993"]
+        }
+      }
+    },
+    {
+      "name": "C2 - Get prescriptions 404 appointment not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/prescriptions/appointment/00000000-0000-0000-0000-000000000000",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "prescriptions", "appointment", "00000000-0000-0000-0000-000000000000"]
+        }
+      }
+    },
+    {
+      "name": "C3 - Prescription history of patient SS006",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/prescriptions/patient/SS006",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "prescriptions", "patient", "SS006"]
+        }
+      }
+    },
+    {
+      "name": "C4 - Update prescription",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineName\": \"Amoxicillin Updated\",\n  \"dosage\": \"2 tablets, twice a day\",\n  \"durationDays\": 10\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/prescriptions/update/PRESCRIPTION_ID_HERE",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "prescriptions", "update", "PRESCRIPTION_ID_HERE"]
+        }
+      }
+    },
+    {
+      "name": "C4 - Delete prescription",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/prescriptions/delete/PRESCRIPTION_ID_HERE",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "prescriptions", "delete", "PRESCRIPTION_ID_HERE"]
+        }
+      }
+    },
+    {
+      "name": "C4 - Delete appointment 409 has prescriptions",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/appointments/delete/99fa9d76-acd2-42e8-b0be-574eb53a4993",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "appointments", "delete", "99fa9d76-acd2-42e8-b0be-574eb53a4993"]
+        }
+      }
+    },
+    {
+      "name": "D1 - Doctor agenda for a day",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/1f95d275-26bf-49f1-8e27-11df7cd9f1fb/agenda?date=2026-10-20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "1f95d275-26bf-49f1-8e27-11df7cd9f1fb", "agenda"],
+          "query": [{ "key": "date", "value": "2026-10-20" }]
+        }
+      }
+    },
+    {
+      "name": "D1 - Doctor agenda 404 doctor not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/00000000-0000-0000-0000-000000000000/agenda?date=2026-10-20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "00000000-0000-0000-0000-000000000000", "agenda"],
+          "query": [{ "key": "date", "value": "2026-10-20" }]
+        }
+      }
+    },
+    {
+      "name": "D2 - Upcoming appointments of patient SS001",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/patients/SS001/upcoming",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "patients", "SS001", "upcoming"]
+        }
+      }
+    },
+    {
+      "name": "D2 - Upcoming appointments 404 patient not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/patients/SS999/upcoming",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "patients", "SS999", "upcoming"]
+        }
+      }
+    },
+    {
+      "name": "D3 - Search doctors by name gis",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/search?name=mana",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "search"],
+          "query": [{ "key": "name", "value": "mana" }]
+        }
+      }
+    },
+    {
+      "name": "D3 - Search doctors empty result",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/doctors/search?name=xyz",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "doctors", "search"],
+          "query": [{ "key": "name", "value": "xyz" }]
+        }
+      }
+    },
+    {
+      "name": "D4 - Clinic dashboard summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/api/dashboard/summary",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "dashboard", "summary"]
+        }
+      }
+    }
+  ]
+}

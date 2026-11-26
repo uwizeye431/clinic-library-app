@@ -1,0 +1,93 @@
+.app-header {
+  width: min(1124px, 100%);
+  min-height: 40px;
+  margin: 0 auto;
+  border-right: 1px solid #e1e1e1;
+  border-left: 1px solid #e1e1e1;
+}
+
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 12px;
+}
+
+.app-nav a {
+  color: #551a8b;
+}
+
+.counter-page {
+  width: min(1120px, 100%);
+  min-height: calc(100vh - 48px);
+  margin: 0 auto;
+  padding: 32px;
+  text-align: center;
+}
+
+.app-footer {
+  padding: 10px 16px;
+  color: #5e687b;
+  text-align: center;
+}
+
+.save-office-page {
+  width: min(680px, 100%);
+  margin: 24px auto;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.save-office-page h1 {
+  margin: 8px 0 20px;
+  color: #202b40;
+  font-size: clamp(2.4rem, 7vw, 3.5rem);
+}
+
+.save-office-page h2 {
+  margin: 8px 0 12px;
+  color: #202b40;
+  font-size: 1.8rem;
+}
+
+.office-entry-form {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.office-entry-row {
+  display: grid;
+  width: min(100%, 440px);
+  grid-template-columns: 155px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  text-align: right;
+}
+
+.office-entry-row input,
+.office-delete-form input {
+  min-width: 0;
+  padding: 4px 6px;
+}
+
+.office-delete-form {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: center;
+  gap: 4px;
+}
+
+@media (max-width: 640px) {
+  .counter-page {
+    padding: 24px 16px;
+  }
+
+  .office-entry-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    text-align: left;
+  }
+}

@@ -1,0 +1,204 @@
+#root {
+  min-height: 100vh;
+}
+
+.offices-page {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  min-height: calc(100vh - 48px);
+  margin: 0 auto;
+  padding: 0 32px 24px;
+}
+
+.office-section-divider {
+  width: 100%;
+  margin: 28px 0;
+  border: 0;
+  border-top: 1px solid #dfe4ec;
+}
+
+.offices-card {
+  overflow: hidden;
+}
+
+.offices-title {
+  margin: 0;
+  color: #202b40;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  text-align: center;
+}
+
+.offices-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 24px;
+}
+
+.office-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 320px);
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #dfe4ec;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.office-search:focus-within {
+  border-color: #6678c9;
+  box-shadow: 0 0 0 3px rgb(102 120 201 / 14%);
+}
+
+.office-search svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #8791a3;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.office-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #202b40;
+  font-size: 0.9rem;
+}
+
+.office-search input::placeholder {
+  color: #98a1b0;
+}
+
+.offices-table-scroll {
+  overflow-x: auto;
+}
+
+.offices-table {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.offices-table thead {
+  background: #f7f8fb;
+}
+
+.offices-table th,
+.offices-table td {
+  padding: 15px 24px;
+  border: 1px solid #dfe4ec;
+}
+
+.offices-table th {
+  color: #687389;
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.offices-table td {
+  color: #58647a;
+  font-size: 0.92rem;
+}
+
+.offices-table .office-name {
+  color: #202b40;
+  font-weight: 600;
+}
+
+.offices-table .office-actions-heading,
+.offices-table .office-actions {
+  width: 140px;
+  text-align: right;
+}
+
+.office-delete-button {
+  padding: 7px 12px;
+  border: 1px solid #f1c9cd;
+  border-radius: 7px;
+  background: #fff;
+  color: #202b40;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.office-delete-button:hover:not(:disabled) {
+  border-color: #e4a8ae;
+  background: #fff4f4;
+}
+
+.office-delete-button:focus-visible {
+  outline: 3px solid rgb(189 56 69 / 25%);
+  outline-offset: 2px;
+}
+
+.office-delete-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.offices-table .office-table-message {
+  padding: 36px 24px;
+  color: #7a8497;
+  text-align: center;
+}
+
+.office-message {
+  margin: 0 24px 16px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  font-size: 0.88rem;
+}
+
+.office-error {
+  background: #fff3f3;
+  color: #a42e3b;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .offices-page {
+    padding: 0 16px 20px;
+  }
+
+  .offices-card-heading {
+    padding: 16px 0;
+  }
+
+  .office-search {
+    width: 100%;
+  }
+
+  .offices-table th,
+  .offices-table td {
+    padding: 13px 14px;
+  }
+
+  .offices-table .office-actions-heading,
+  .offices-table .office-actions {
+    width: auto;
+  }
+}
